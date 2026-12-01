@@ -1,0 +1,51 @@
+/** Kegiatan dan nilai kredit mengacu pada Sosialisasi SKEM PENS 2026 (angkatan 2024 dan setelahnya, program reguler). */
+export interface CatalogItem {
+  id: string;
+  komponen: 1 | 2 | 3;
+  label: string;
+  hint: string;
+  nama: string;
+  kredit: number | null;
+  penyelenggara?: string;
+  jenisLampiran?: string;
+  /** kata kunci untuk menebak kategori dari nama berkas / teks sertifikat */
+  kata?: RegExp;
+}
+
+export const KAMPUS = 'Politeknik Elektronika Negeri Surabaya';
+
+export const CATALOG: CatalogItem[] = [
+  { id: 'pkkmb', komponen: 1, label: 'PKKMB', hint: 'Interpersonal & Manajerial', nama: 'PKKMB', kredit: 0.35, penyelenggara: KAMPUS, jenisLampiran: 'Sertifikat', kata: /pkkmb/i },
+  { id: 'opp', komponen: 1, label: 'OPP', hint: 'Interpersonal & Manajerial', nama: 'OPP', kredit: 0.2, penyelenggara: KAMPUS, jenisLampiran: 'Sertifikat', kata: /\bopp\b/i },
+  { id: 'lkmm-pratd', komponen: 1, label: 'LKMM Pra-TD', hint: 'Interpersonal & Manajerial', nama: 'LKMM Pra-TD', kredit: 0.3, jenisLampiran: 'Sertifikat', kata: /lkmm[\s_-]*pra/i },
+  { id: 'lkmm-td', komponen: 1, label: 'LKMM TD', hint: 'Interpersonal & Manajerial', nama: 'LKMM TD', kredit: 0.4, jenisLampiran: 'Sertifikat', kata: /lkmm[\s_-]*td/i },
+  { id: 'mentoring', komponen: 2, label: 'Mentoring Keagamaan', hint: 'Spiritual', nama: 'Mentoring Keagamaan', kredit: 0.5, jenisLampiran: 'Sertifikat', kata: /mentoring/i },
+  { id: 'organisasi', komponen: 3, label: 'Organisasi & Kepemimpinan', hint: 'HIMA, BEM, UKM, tim kompetisi, kepanitiaan', nama: '', kredit: null, jenisLampiran: 'SK Kepengurusan / Sertifikat', kata: /\b(hima|bem|ukm|panitia|kepanitiaan|pengurus|himpunan)\b/i },
+  { id: 'penalaran', komponen: 3, label: 'Penalaran & Kewirausahaan', hint: 'Karya ilmiah, PKM, seminar, jurnal, wirausaha', nama: '', kredit: null, jenisLampiran: 'Sertifikat', kata: /\b(webinar|seminar|workshop|pelatihan|talkshow|pkm|jurnal|karya ilmiah|wirausaha|bootcamp|training)\b/i },
+  { id: 'minat-bakat', komponen: 3, label: 'Minat & Bakat', hint: 'Kompetisi olahraga, seni, kerohanian', nama: '', kredit: null, jenisLampiran: 'Sertifikat / Piagam', kata: /\b(lomba|kompetisi|juara|olahraga|turnamen|piagam|kejuaraan)\b/i },
+  { id: 'lainnya', komponen: 3, label: 'Lainnya', hint: 'Upacara bendera, asisten laboratorium, mentor keagamaan', nama: '', kredit: null, jenisLampiran: 'Surat Keterangan', kata: /\b(asisten|upacara|laboratorium)\b/i },
+];
+
+export const KOMPONEN_INFO: Record<1 | 2 | 3, { nama: string; target: number | null }> = {
+  1: { nama: 'Interpersonal & Manajerial', target: 1.25 },
+  2: { nama: 'Spiritual', target: 0.5 },
+  3: { nama: 'Minat, Bakat, Organisasi & Kompetisi', target: null },
+};
+
+export const TARGET_SKEM = 3;
+
+export function getCatalog(id: string): CatalogItem {
+  return CATALOG.find((c) => c.id === id) ?? CATALOG[CATALOG.length - 1];
+}
+
+export function guessKategori(text: string): string | null {
+  for (const c of CATALOG) if (c.kata && c.kata.test(text)) return c.id;
+  return null;
+}
+
+export const LINK = {
+  daftar: 'https://pens.id/skem-daftar',
+  monitor: 'https://pens.id/skem-monitor',
+  form: 'https://pens.id/skem-form',
+  pedoman: 'https://pens.id/skem-pedoman',
+};
