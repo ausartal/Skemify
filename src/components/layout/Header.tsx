@@ -1,71 +1,130 @@
-import { useRef } from 'react';
-import { fmtKredit, computeProgress } from '@/domain/progress';
+import { useEffect, useRef } from 'react';
 import { BRAND } from '@/domain/brand';
 import { LINK } from '@/domain/catalog';
+import { computeProgress, fmtKredit } from '@/domain/progress';
 import { backupNow, restoreFrom } from '@/state/commands';
 import { actions, useStore, type View } from '@/state/store';
-import { Icon } from '@/components/ui/icons';
+import { Icon, type IconName } from '@/components/ui/icons';
 import { Logo } from '@/components/ui/primitives';
 
-export function Header() {
+const TABS: Array<{ view: View; label: string; icon: IconName }> = [
+  { view: 'form', label: 'Formulir', icon: 'file' },
+  { view: 'progress', label: 'Progres', icon: 'chart' },
+  { view: 'guide', label: 'Info Nilai', icon: 'book' },
+];
+
+/** Penunjuk progres menuju 3,0: kuning untuk total, hijau untuk yang sudah disetujui. */
+function ProgressPill() {
   const entries = useStore((s) => s.entries);
-  const view = useStore((s) => s.view);
   const p = computeProgress(entries);
-  const restore = useRef<HTMLInputElement>(null);
   const pct = Math.min(100, (p.total / p.target) * 100);
   const pctSah = Math.min(100, (p.sah / p.target) * 100);
-
-  const tab = (v: View, label: string) => (
-    <button
-      type="button"
-      onClick={() => actions.setView(v)}
-      aria-current={view === v ? 'page' : undefined}
-      className={`border-b-[3px] px-3 py-2 text-[13.5px] font-semibold transition-colors ${view === v ? 'border-sun text-ink' : 'border-transparent text-muted hover:text-ink'}`}
-    >
-      {label}
-    </button>
-  );
+  const done = p.total >= p.target;
 
   return (
-    <header className="flex flex-wrap items-center gap-x-5 gap-y-1 border-b-2 border-ink bg-sheet px-4 pt-1.5">
-      <div className="flex items-center gap-2.5 pb-1.5">
-        <Logo size={38} />
-        <div className="leading-none">
-          <h1 className="font-display text-[22px] font-extrabold tracking-tight text-navy">Skemify</h1>
-          <p className="mt-0.5 hidden text-[11px] text-muted sm:block">{BRAND.slogan}</p>
+    <button
+      type="button"
+      onClick={() => actions.setView('progress')}
+      title="Lihat progres SKEM"
+      className="group flex items-center gap-3 rounded-[6px] border border-sheet/20 bg-white/5 px-3 py-1.5 text-left transition-colors hover:bg-white/10"
+    >
+      <span className="hidden font-mono text-[10px] leading-tight tracking-widest text-sheet/60 uppercase sm:block">
+        Progres
+        <br />
+        SKEM
+      </span>
+      <span className="relative block h-2.5 w-24 overflow-hidden rounded-full border border-sheet/30 bg-black/25 sm:w-40">
+        <span className="absolute inset-y-0 left-0 bg-sun transition-[width] duration-500" style={{ width: `${pct}%` }} />
+        <span className="absolute inset-y-0 left-0 bg-leaf transition-[width] duration-500" style={{ width: `${pctSah}%` }} />
+      </span>
+      <span className="flex items-center gap-1 font-mono text-[14px] leading-none">
+        <b className="font-medium text-sun">{fmtKredit(p.total)}</b>
+        <span className="text-sheet/55">/ {fmtKredit(p.target)}</span>
+        {done && <Icon name="check" size={14} className="text-leaf" />}
+      </span>
+    </button>
+  );
+}
+
+function DataMenu() {
+  const ref = useRef<HTMLDetailsElement>(null);
+  const restore = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const close = (e: MouseEvent) => {
+      if (ref.current?.open && e.target instanceof Node && !ref.current.contains(e.target)) ref.current.open = false;
+    };
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
+  }, []);
+
+  const run = (fn: () => void) => () => {
+    if (ref.current) ref.current.open = false;
+    fn();
+  };
+
+  return (
+    <details ref={ref} className="relative">
+      <summary className="btn list-none border-sheet/30 text-sheet hover:bg-white/10 [&::-webkit-details-marker]:hidden">
+        <Icon name="archive" size={15} /> <span className="hidden sm:inline">Data</span>
+      </summary>
+      <div className="absolute right-0 z-30 mt-2 flex w-64 flex-col gap-1 rounded-[4px] border-2 border-ink bg-sheet p-2 text-ink shadow-[4px_4px_0_var(--color-ink)]">
+        <input ref={restore} type="file" accept="application/json,.json" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void restoreFrom(f); e.target.value = ''; }} />
+        <button type="button" className="btn btn-ghost justify-start" onClick={run(() => void backupNow())}><Icon name="download" size={15} /> Cadangkan semua data</button>
+        <button type="button" className="btn btn-ghost justify-start" onClick={run(() => restore.current?.click())}><Icon name="upload" size={15} /> Pulihkan dari cadangan</button>
+        <hr className="my-1 border-line" />
+        <button type="button" className="btn btn-ghost justify-start" onClick={run(() => actions.setPromo(true))}><Icon name="user" size={15} /> Tentang SCRIPTA Team</button>
+        <a className="btn btn-ghost justify-start" href={LINK.daftar} target="_blank" rel="noreferrer"><Icon name="link" size={15} /> Sistem Pengajuan</a>
+        <a className="btn btn-ghost justify-start" href={LINK.monitor} target="_blank" rel="noreferrer"><Icon name="link" size={15} /> Sistem Monitoring</a>
+        <a className="btn btn-ghost justify-start" href={LINK.pedoman} target="_blank" rel="noreferrer"><Icon name="link" size={15} /> Pedoman SKEM</a>
+        <p className="px-2 pt-1 text-[11.5px] leading-snug text-muted">Data tersimpan hanya di browser ini. Cadangkan sebelum ganti perangkat atau menghapus data browser.</p>
+      </div>
+    </details>
+  );
+}
+
+export function Header() {
+  const view = useStore((s) => s.view);
+
+  return (
+    <header className="relative z-20 border-b-[3px] border-sun bg-navy text-sheet">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 px-4 py-2.5">
+        <button type="button" onClick={() => actions.setView('form')} className="group flex items-center gap-3 rounded-[6px] text-left" aria-label={`${BRAND.name}, ke halaman formulir`}>
+          <span className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105" style={{ rotate: '-3deg' }}>
+            <Logo size={50} />
+          </span>
+          <span className="leading-none">
+            <span className="block font-display text-[28px] font-extrabold tracking-tight">
+              Skem<span className="text-sun">ify</span>
+            </span>
+            <span className="mt-1 hidden text-[12px] text-sheet/70 sm:block">{BRAND.slogan}</span>
+          </span>
+        </button>
+
+        <nav aria-label="Halaman" className="flex gap-1 rounded-[8px] bg-black/25 p-1">
+          {TABS.map((t) => {
+            const active = view === t.view;
+            return (
+              <button
+                key={t.view}
+                type="button"
+                title={t.label}
+                aria-current={active ? 'page' : undefined}
+                onClick={() => actions.setView(t.view)}
+                className={`flex items-center gap-2 rounded-[6px] px-3 py-1.5 text-[13.5px] font-semibold transition-colors ${active ? 'bg-sun text-ink shadow-[2px_2px_0_rgba(0,0,0,0.35)]' : 'text-sheet/80 hover:bg-white/10 hover:text-white'}`}
+              >
+                <Icon name={t.icon} size={16} />
+                <span className={active ? '' : 'hidden sm:inline'}>{t.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="ml-auto flex items-center gap-2.5">
+          <ProgressPill />
+          <DataMenu />
         </div>
       </div>
-
-      <nav className="flex">{tab('form', 'Formulir')}{tab('progress', 'Progres')}{tab('guide', 'Info Nilai SKEM')}</nav>
-
-      <button type="button" onClick={() => actions.setView('progress')} className="ml-auto flex items-center gap-3 pb-1.5 text-left" title="Lihat progres SKEM">
-        <span className="hidden w-40 sm:block">
-          <span className="relative block h-2.5 overflow-hidden rounded-full border border-ink/70 bg-paper">
-            <span className="absolute inset-y-0 left-0 bg-sun" style={{ width: `${pct}%` }} />
-            <span className="absolute inset-y-0 left-0 bg-leaf" style={{ width: `${pctSah}%` }} />
-          </span>
-        </span>
-        <span className="font-mono text-[13px] font-medium">
-          {fmtKredit(p.total)} <span className="text-muted">/ {fmtKredit(p.target)}</span>
-        </span>
-      </button>
-
-      <details className="relative pb-1.5">
-        <summary className="btn btn-outline list-none [&::-webkit-details-marker]:hidden">
-          <Icon name="archive" size={15} /> Data
-        </summary>
-        <div className="absolute right-0 z-30 mt-1.5 flex w-60 flex-col gap-1 rounded-[3px] border-2 border-ink bg-sheet p-2 shadow-[3px_3px_0_var(--color-ink)]">
-          <input ref={restore} type="file" accept="application/json,.json" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void restoreFrom(f); e.target.value = ''; }} />
-          <button type="button" className="btn btn-ghost justify-start" onClick={() => void backupNow()}><Icon name="download" size={15} /> Cadangkan semua data</button>
-          <button type="button" className="btn btn-ghost justify-start" onClick={() => restore.current?.click()}><Icon name="upload" size={15} /> Pulihkan dari cadangan</button>
-          <hr className="my-1 border-line" />
-          <button type="button" className="btn btn-ghost justify-start" onClick={() => actions.setPromo(true)}><Icon name="user" size={15} /> Tentang SCRIPTA Team</button>
-          <a className="btn btn-ghost justify-start" href={LINK.daftar} target="_blank" rel="noreferrer"><Icon name="link" size={15} /> Sistem Pengajuan</a>
-          <a className="btn btn-ghost justify-start" href={LINK.monitor} target="_blank" rel="noreferrer"><Icon name="link" size={15} /> Sistem Monitoring</a>
-          <a className="btn btn-ghost justify-start" href={LINK.pedoman} target="_blank" rel="noreferrer"><Icon name="link" size={15} /> Pedoman SKEM</a>
-          <p className="px-2 pt-1 text-[11.5px] leading-snug text-muted">Data tersimpan hanya di browser ini. Cadangkan sebelum ganti perangkat atau menghapus data browser.</p>
-        </div>
-      </details>
     </header>
   );
 }
