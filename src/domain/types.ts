@@ -60,6 +60,10 @@ export interface Entry {
   tanggalSurat: string | null;
   /** perkiraan nilai kredit; null kalau belum diketahui */
   kredit: number | null;
+  /** pilihan dari tabel nilai Komponen 3: jenis kegiatan, tingkat, dan peran atau prestasi */
+  aktivitasId?: string;
+  tingkat?: string;
+  peran?: string;
   status: Status;
   files: Attachment[];
   catatan: string;

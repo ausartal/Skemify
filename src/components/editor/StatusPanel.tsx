@@ -16,14 +16,16 @@ async function copy(label: string, value: string): Promise<void> {
 function DeadlineNote({ entry }: { entry: Entry }) {
   const d = deadlineOf(entry.tglMulai, entry.tglSelesai);
   if (!d || entry.status === 'disetujui' || entry.status === 'diajukan') return null;
-  const tone = { aman: 'text-muted', dekat: 'text-[#8a5a00]', lewat: 'text-brick' }[d.state];
+  const tone = { aman: 'text-muted', bebas: 'text-leaf', dekat: 'text-[#8a5a00]', lewat: 'text-brick' }[d.state];
   const text =
-    d.state === 'lewat'
-      ? `Lewat batas 1 tahun (${fmtDate(d.batas)}). Kegiatan setelah batas ini tidak diakui, kecuali tercakup ketentuan peralihan.`
-      : `Batas pengajuan ${fmtDate(d.batas)}, sisa ${d.sisaHari} hari.`;
+    d.state === 'bebas'
+      ? 'Kegiatan sebelum 2 Juni 2026 tidak dibatasi 1 tahun (ketentuan peralihan), selama bukti tersedia.'
+      : d.state === 'lewat'
+        ? `Lewat batas 1 tahun (${fmtDate(d.batas)}). Pengajuan setelah batas ini tidak diproses dan tidak dihitung sebagai nilai SKEM.`
+        : `Batas pengajuan ${fmtDate(d.batas)}, sisa ${d.sisaHari} hari.`;
   return (
     <p className={`flex items-start gap-1.5 text-[13px] ${tone}`}>
-      <Icon name={d.state === 'aman' ? 'clock' : 'warn'} size={15} className="mt-0.5" />
+      <Icon name={d.state === 'aman' || d.state === 'bebas' ? 'clock' : 'warn'} size={15} className="mt-0.5" />
       {text}
     </p>
   );
@@ -37,6 +39,8 @@ export function StatusPanel({ entry, profile }: { entry: Entry; profile: Profile
     ['Tanggal', fmtRange(entry.tglMulai, entry.tglSelesai)],
     ['Lokasi / platform', entry.lokasi],
     ['Penyelenggara', entry.penyelenggara],
+    ...(entry.tingkat ? ([['Tingkat kegiatan', entry.tingkat]] as Array<[string, string]>) : []),
+    ...(entry.peran ? ([['Peran dalam kegiatan', entry.peran]] as Array<[string, string]>) : []),
   ];
 
   return (
@@ -64,7 +68,7 @@ export function StatusPanel({ entry, profile }: { entry: Entry; profile: Profile
             <a className="font-semibold text-navy underline underline-offset-2" href={LINK.daftar} target="_blank" rel="noreferrer">
               pens.id/skem-daftar
             </a>
-            . Data yang sama biasanya diminta lagi di sana:
+            . Form daring di sana meminta kategori, nama kegiatan, tingkat, dan peran. Salin dari sini:
           </p>
           <ul className="flex flex-col gap-1">
             {rows.map(([k, v]) => (

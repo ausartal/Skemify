@@ -48,5 +48,6 @@ export function computeProgress(entries: Entry[]): Progress {
 }
 
 export function fmtKredit(n: number): string {
-  return n.toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: 3 });
+  // satu desimal minimal, mengikuti penulisan pedoman: 1,0 / 0,35 / 0,05
+  return n.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 3 });
 }

@@ -40,15 +40,16 @@ Skemify menghapus pekerjaan berulang itu.
 | **Tanda tangan** | Gambar langsung di layar (mouse, jari, atau pena) atau unggah foto tanda tangan. Latar kertas dihapus otomatis, hasilnya transparan di atas nama pada bagian IV. |
 | **Isi dari sertifikat** | Membaca lapisan teks PDF dan nama berkas untuk tanggal (termasuk rentang seperti `12-14 Mei 2026`), penyelenggara, platform, dan judul. Klik saran untuk mengisi kolom. |
 | **Batch** | Banyak sertifikat sekaligus menjadi banyak formulir. Edit massal untuk menyeragamkan penyelenggara, lokasi, atau status. |
-| **Katalog kegiatan** | PKKMB, OPP, LKMM, dan Mentoring Keagamaan sudah membawa nama dan nilai kredit. Komponen 3 tersedia per kategori. |
+| **Katalog kegiatan** | PKKMB, OPP, LKMM, dan Mentoring Keagamaan sudah membawa nama dan nilai kredit. |
+| **Hitung nilai Komponen 3** | Pilih jenis kegiatan, tingkat, dan peran atau prestasi, nilai kredit terisi dari tabel Lampiran 2 pedoman (Internasional hingga 1,5). Dari sertifikat, tingkat dan peran ikut ditebak. |
 | **Formulir resmi** | Isian ditimpa langsung di PDF Formulir Kegiatan SKEM PENS (FM.MHS.PENGAJUANSKEM.2026, revisi 1), bukan hasil menggambar ulang. |
 | **Lampiran otomatis** | Sertifikat PDF atau gambar masuk ke halaman Lampiran Bukti Kegiatan, ukurannya disesuaikan. |
 | **Pratinjau langsung** | Berubah saat kamu mengetik. |
 | **Saran isian** | Penyelenggara, lokasi, dan jenis lampiran yang pernah dipakai muncul sebagai saran. |
 | **Progres SKEM** | Nilai disetujui dan menunggu, per komponen, menuju 3,0. |
-| **Batas 1 tahun** | Peringatan untuk kegiatan yang mendekati atau melewati batas pengajuan. |
+| **Batas 1 tahun** | Peringatan untuk kegiatan yang mendekati atau melewati batas pengajuan. Kegiatan sebelum 2 Juni 2026 dibebaskan sesuai ketentuan peralihan. |
 | **Status pengajuan** | Draf, Dicetak, Sudah TTD, Diajukan, Disetujui, Ditolak. |
-| **Info Nilai SKEM** | Halaman rangkuman aturan: nilai tiap kegiatan, komposisi 3,0, alur pengajuan, ketentuan, dan tanya jawab, bersumber dari materi sosialisasi Kemahasiswaan. |
+| **Info Nilai SKEM** | Tabel nilai lengkap per bidang dengan penyaring tingkat, sorotan kegiatan bernilai tinggi, simulasi berapa kegiatan yang dibutuhkan, definisi tingkat, alur, ketentuan, kesalahan umum, dan tanya jawab. |
 | **Cadangan** | Ekspor dan pulihkan semua data sebagai satu berkas JSON. |
 
 ### Yang tidak dilakukan
@@ -103,7 +104,7 @@ React 19, TypeScript, Vite, Tailwind CSS 4, [pdf-lib](https://pdf-lib.js.org/) u
 
 ## Sumber aturan
 
-Nilai kredit dan ketentuan (komponen wajib, minimal 3,0, batas pengajuan 1 tahun) mengacu pada materi Sosialisasi SKEM PENS 2026. Rujukan resmi:
+Nilai kredit dan ketentuan mengacu pada **Pedoman Pelaksanaan SKEM PENS** (Keputusan Direktur PENS No. 109/DST/PL14/KM.04/VI/2026, 2 Juni 2026) beserta materi Sosialisasi SKEM PENS 2026. Tabel nilai ada di `src/domain/nilai.ts`; jika pedoman direvisi, perbarui berkas itu. Tabel yang dipakai adalah untuk program reguler. Rujukan resmi:
 
 - Pedoman: <https://pens.id/skem-pedoman>
 - Sistem Pengajuan: <https://pens.id/skem-daftar>
