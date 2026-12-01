@@ -25,13 +25,13 @@ export function fmtDate(iso: string): string {
   return p ? `${p.d} ${BULAN[p.m - 1]} ${p.y}` : '';
 }
 
-/** "12 Mei 2026", "12–14 Mei 2026", "28 Mei – 2 Juni 2026" */
+/** Format resmi contoh pedoman: "12 Mei 2026", "10 – 14 Mei 2026", "28 Mei – 2 Juni 2026" */
 export function fmtRange(start: string, end: string): string {
   const a = parseISO(start);
   if (!a) return '';
   const b = end ? parseISO(end) : null;
   if (!b || end === start) return fmtDate(start);
-  if (a.y === b.y && a.m === b.m) return `${a.d}–${b.d} ${BULAN[a.m - 1]} ${a.y}`;
+  if (a.y === b.y && a.m === b.m) return `${a.d} – ${b.d} ${BULAN[a.m - 1]} ${a.y}`;
   if (a.y === b.y) return `${a.d} ${BULAN[a.m - 1]} – ${b.d} ${BULAN[b.m - 1]} ${a.y}`;
   return `${fmtDate(start)} – ${fmtDate(end)}`;
 }
@@ -52,17 +52,25 @@ export function daysBetween(fromISO: string, toISOStr: string): number {
   return Math.round((B - A) / 86400000);
 }
 
+/** Tanggal penetapan pedoman (SK Direktur, 2 Juni 2026). Kegiatan sebelum tanggal ini tidak dibatasi 1 tahun. */
+export const PEDOMAN_BERLAKU = '2026-06-02';
+
 export interface Deadline {
   batas: string;
   sisaHari: number;
-  state: 'aman' | 'dekat' | 'lewat';
+  /** bebas: ketentuan peralihan, kegiatan sebelum pedoman ditetapkan tidak dibatasi 1 tahun */
+  state: 'aman' | 'dekat' | 'lewat' | 'bebas';
 }
 
-/** Pengajuan maksimal 1 tahun sejak kegiatan dilaksanakan (Sosialisasi SKEM, slide 15). */
+/**
+ * Pengajuan maksimal 1 tahun ke belakang (Pedoman SKEM, Mekanisme Umum no. 4).
+ * Ketentuan Peralihan no. 2: kegiatan sebelum 2 Juni 2026 tetap dapat diajukan tanpa batas 1 tahun.
+ */
 export function deadlineOf(tglMulai: string, tglSelesai: string, today = todayISO()): Deadline | null {
   const dasar = tglSelesai || tglMulai;
   if (!parseISO(dasar)) return null;
   const batas = addYears(dasar, 1);
   const sisaHari = daysBetween(today, batas);
+  if (dasar < PEDOMAN_BERLAKU) return { batas, sisaHari, state: 'bebas' };
   return { batas, sisaHari, state: sisaHari < 0 ? 'lewat' : sisaHari <= 30 ? 'dekat' : 'aman' };
 }

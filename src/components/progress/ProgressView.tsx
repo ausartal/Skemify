@@ -28,7 +28,7 @@ export function ProgressView() {
   const attention = entries
     .filter((e) => e.status !== 'disetujui' && e.status !== 'ditolak')
     .map((e) => ({ e, d: deadlineOf(e.tglMulai, e.tglSelesai) }))
-    .filter((x) => x.d && x.d.state !== 'aman')
+    .filter((x) => x.d && (x.d.state === 'dekat' || x.d.state === 'lewat'))
     .sort((a, b) => a.d!.sisaHari - b.d!.sisaHari);
 
   return (

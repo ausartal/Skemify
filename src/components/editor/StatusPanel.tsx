@@ -16,14 +16,16 @@ async function copy(label: string, value: string): Promise<void> {
 function DeadlineNote({ entry }: { entry: Entry }) {
   const d = deadlineOf(entry.tglMulai, entry.tglSelesai);
   if (!d || entry.status === 'disetujui' || entry.status === 'diajukan') return null;
-  const tone = { aman: 'text-muted', dekat: 'text-[#8a5a00]', lewat: 'text-brick' }[d.state];
+  const tone = { aman: 'text-muted', bebas: 'text-leaf', dekat: 'text-[#8a5a00]', lewat: 'text-brick' }[d.state];
   const text =
-    d.state === 'lewat'
-      ? `Lewat batas 1 tahun (${fmtDate(d.batas)}). Kegiatan setelah batas ini tidak diakui, kecuali tercakup ketentuan peralihan.`
-      : `Batas pengajuan ${fmtDate(d.batas)}, sisa ${d.sisaHari} hari.`;
+    d.state === 'bebas'
+      ? 'Kegiatan sebelum 2 Juni 2026 tidak dibatasi 1 tahun (ketentuan peralihan), selama bukti tersedia.'
+      : d.state === 'lewat'
+        ? `Lewat batas 1 tahun (${fmtDate(d.batas)}). Pengajuan setelah batas ini tidak diproses dan tidak dihitung sebagai nilai SKEM.`
+        : `Batas pengajuan ${fmtDate(d.batas)}, sisa ${d.sisaHari} hari.`;
   return (
     <p className={`flex items-start gap-1.5 text-[13px] ${tone}`}>
-      <Icon name={d.state === 'aman' ? 'clock' : 'warn'} size={15} className="mt-0.5" />
+      <Icon name={d.state === 'aman' || d.state === 'bebas' ? 'clock' : 'warn'} size={15} className="mt-0.5" />
       {text}
     </p>
   );
