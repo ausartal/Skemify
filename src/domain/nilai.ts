@@ -310,13 +310,13 @@ export interface PilihanTebakan {
 }
 
 /** Tebak jenis kegiatan, tingkat, dan peran dari teks bebas. Hasilnya hanya saran awal; tingkat resmi ditentukan oleh asal peserta. */
-export function guessPilihan(text: string, bidang: Bidang): PilihanTebakan | null {
+export function guessPilihan(text: string, bidang: Bidang, detail: string = text): PilihanTebakan | null {
   const kandidat = aktivitasByBidang(bidang);
   const a = kandidat.find((x) => x.kata?.test(text)) ?? kandidat[0];
   if (!a) return null;
   const tingkatOpts = tingkatOptions(a);
-  const tingkat = tingkatOpts.length === 1 ? tingkatOpts[0] : (TINGKAT_KATA.find(([re, t]) => re.test(text) && tingkatOpts.includes(t))?.[1] ?? '');
+  const tingkat = tingkatOpts.length === 1 ? tingkatOpts[0] : (TINGKAT_KATA.find(([re, t]) => re.test(detail) && tingkatOpts.includes(t))?.[1] ?? '');
   const peranOpts = tingkat ? peranOptions(a, tingkat) : [];
-  const peran = peranOpts.length === 1 ? peranOpts[0] : pickPeran(text, peranOpts);
+  const peran = peranOpts.length === 1 ? peranOpts[0] : pickPeran(detail, peranOpts);
   return { aktivitasId: a.id, tingkat, peran };
 }

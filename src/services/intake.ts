@@ -1,5 +1,6 @@
-import { guessKategori } from '@/domain/catalog';
+import { getCatalog, guessKategori } from '@/domain/catalog';
 import { newEntry } from '@/domain/entry';
+import { guessPilihan, nilaiOf, getAktivitas, type Bidang } from '@/domain/nilai';
 import { guessNamaFromFilename, suggestFromLines, type TextSuggestion } from '@/domain/guess';
 import type { Entry, Profile } from '@/domain/types';
 import { getFile, kindOf, storeFile } from './files';
@@ -57,6 +58,13 @@ export async function entriesFromFiles(files: File[], profile: Profile): Promise
         tglMulai: date?.start ?? '',
         tglSelesai: date?.end ?? '',
       });
+      const isK3 = getCatalog(kategori).komponen === 3;
+      const pilihan = isK3 ? guessPilihan(`${file.name} ${sug?.judul.join(' ') ?? ''}`, kategori as Bidang, `${file.name} ${sug?.lines.join(' ') ?? ''}`) : null;
+      if (pilihan) {
+        const akt = getAktivitas(pilihan.aktivitasId);
+        Object.assign(entry, pilihan, { kredit: nilaiOf(pilihan.aktivitasId, pilihan.tingkat, pilihan.peran) });
+        if (akt) entry.jenisLampiran = akt.lampiran[0];
+      }
       entry.nama = fromName || sug?.judul[0] || entry.nama;
       entry.penyelenggara = entry.penyelenggara || sug?.penyelenggara[0] || '';
       entry.lokasi = sug?.lokasi[0] ?? '';

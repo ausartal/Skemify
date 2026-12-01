@@ -39,6 +39,8 @@ export function StatusPanel({ entry, profile }: { entry: Entry; profile: Profile
     ['Tanggal', fmtRange(entry.tglMulai, entry.tglSelesai)],
     ['Lokasi / platform', entry.lokasi],
     ['Penyelenggara', entry.penyelenggara],
+    ...(entry.tingkat ? ([['Tingkat kegiatan', entry.tingkat]] as Array<[string, string]>) : []),
+    ...(entry.peran ? ([['Peran dalam kegiatan', entry.peran]] as Array<[string, string]>) : []),
   ];
 
   return (
@@ -66,7 +68,7 @@ export function StatusPanel({ entry, profile }: { entry: Entry; profile: Profile
             <a className="font-semibold text-navy underline underline-offset-2" href={LINK.daftar} target="_blank" rel="noreferrer">
               pens.id/skem-daftar
             </a>
-            . Data yang sama biasanya diminta lagi di sana:
+            . Form daring di sana meminta kategori, nama kegiatan, tingkat, dan peran. Salin dari sini:
           </p>
           <ul className="flex flex-col gap-1">
             {rows.map(([k, v]) => (

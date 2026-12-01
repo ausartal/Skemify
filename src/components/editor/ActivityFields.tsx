@@ -4,6 +4,8 @@ import type { History } from '@/domain/entry';
 import type { Entry } from '@/domain/types';
 import { actions } from '@/state/store';
 import { Field } from '@/components/ui/primitives';
+import type { Bidang } from '@/domain/nilai';
+import { NilaiPicker } from './NilaiPicker';
 
 const LOKASI_CEPAT = ['Daring (Zoom Meeting)', 'Daring (Google Meet)', 'Kampus PENS, Surabaya'];
 const LAMPIRAN_CEPAT = ['Sertifikat', 'Piagam', 'SK Kepengurusan', 'Surat Tugas', 'Surat Keterangan', 'Foto Kegiatan'];
@@ -29,6 +31,9 @@ export function ActivityFields({ entry, history }: { entry: Entry; history: Hist
     const from = getCatalog(entry.kategori), to = getCatalog(next);
     set({
       kategori: next,
+      aktivitasId: undefined,
+      tingkat: undefined,
+      peran: undefined,
       kredit: to.kredit ?? (from.kredit === entry.kredit ? null : entry.kredit),
       nama: !entry.nama || entry.nama === from.nama ? to.nama : entry.nama,
       penyelenggara: !entry.penyelenggara || entry.penyelenggara === from.penyelenggara ? (to.penyelenggara ?? '') : entry.penyelenggara,
@@ -38,6 +43,9 @@ export function ActivityFields({ entry, history }: { entry: Entry; history: Hist
 
   const cat = getCatalog(entry.kategori);
   const printed = fmtRange(entry.tglMulai, entry.tglSelesai);
+  const nama = entry.nama.trim();
+  // Pedoman, "Kesalahan Umum Pengisian": nama kegiatan harus lengkap, bukan singkatan
+  const singkat = cat.komponen === 3 && nama !== '' && (nama.split(/\s+/).length < 2 || /^[A-Z0-9 ]{2,12}$/.test(nama));
 
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -55,7 +63,9 @@ export function ActivityFields({ entry, history }: { entry: Entry; history: Hist
         </select>
       </Field>
 
-      <Field label="Nama kegiatan" htmlFor={id('nama')} className="sm:col-span-2">
+      {cat.komponen === 3 && <NilaiPicker entry={entry} bidang={cat.id as Bidang} />}
+
+      <Field label="Nama kegiatan" htmlFor={id('nama')} className="sm:col-span-2" hint={singkat ? 'Tulis nama lengkap kegiatan, bukan singkatan. Contoh: "Kontes Robot Indonesia (KRI) Divisi Kontes Robot ABU Indonesia", bukan "KRI ABU".' : undefined}>
         <input id={id('nama')} className="input" list="dl-nama" value={entry.nama} aria-invalid={!entry.nama.trim()} onChange={(e) => set({ nama: e.target.value })} />
       </Field>
 
@@ -80,7 +90,7 @@ export function ActivityFields({ entry, history }: { entry: Entry; history: Hist
         <QuickPick values={LAMPIRAN_CEPAT} current={entry.jenisLampiran} onPick={(v) => set({ jenisLampiran: v })} />
       </Field>
 
-      <Field label="Perkiraan nilai kredit" htmlFor={id('kredit')} hint="Untuk penghitung progres saja, tidak dicetak di formulir.">
+      <Field label="Perkiraan nilai kredit" htmlFor={id('kredit')} hint={entry.aktivitasId ? "Terisi dari tabel pedoman. Boleh diubah jika berbeda. Tidak dicetak di formulir." : "Untuk penghitung progres saja, tidak dicetak di formulir."}>
         <input
           id={id('kredit')}
           className="input font-mono"
