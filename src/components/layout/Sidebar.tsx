@@ -10,6 +10,23 @@ import { KOMPONEN_STYLE } from '@/components/ui/komponen';
 import { Button, StatusBadge } from '@/components/ui/primitives';
 import { BulkDialog } from './BulkDialog';
 
+type ExportMode = 'zip' | 'pdf';
+
+const EXPORT_MODES: { id: ExportMode; judul: string; isi: string }[] = [
+  { id: 'zip', judul: 'ZIP', isi: 'Satu PDF per kegiatan' },
+  { id: 'pdf', judul: '1 PDF', isi: 'Semua digabung' },
+];
+
+const MODE_KEY = 'skemify.exportMode';
+
+function readMode(): ExportMode {
+  try {
+    return localStorage.getItem(MODE_KEY) === 'pdf' ? 'pdf' : 'zip';
+  } catch {
+    return 'zip';
+  }
+}
+
 export function Sidebar({ onOpen }: { onOpen: () => void }) {
   const entries = useStore((s) => s.entries);
   const selectedId = useStore((s) => s.selectedId);
@@ -17,6 +34,15 @@ export function Sidebar({ onOpen }: { onOpen: () => void }) {
   const profile = useStore((s) => s.profile);
   const picker = useRef<HTMLInputElement>(null);
   const [bulk, setBulk] = useState(false);
+  const [mode, setMode] = useState<ExportMode>(readMode);
+  const chooseMode = (m: ExportMode) => {
+    setMode(m);
+    try {
+      localStorage.setItem(MODE_KEY, m);
+    } catch {
+      /* penyimpanan dimatikan, pilihan hanya berlaku sesi ini */
+    }
+  };
 
   const exportIds = checked.length > 0 ? checked : entries.map((e) => e.id);
   const ready = entries.filter((e) => exportIds.includes(e.id));
@@ -72,12 +98,31 @@ export function Sidebar({ onOpen }: { onOpen: () => void }) {
       {entries.length > 0 && (
         <div className="flex flex-col gap-1.5 border-t border-line bg-sheet p-3">
           {blocked && <p className="text-[12px] text-[#8a5a00]">Lengkapi kolom yang kosong dulu sebelum ekspor.</p>}
-          <Button variant="primary" icon="layers" disabled={blocked || ready.length === 0} onClick={() => void exportMergedFor(exportIds)}>
-            PDF gabungan ({ready.length})
-          </Button>
+          <div role="radiogroup" aria-label="Format unduhan" className="grid grid-cols-2 gap-1.5">
+            {EXPORT_MODES.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                role="radio"
+                aria-checked={mode === m.id}
+                className="rounded-[4px] border-2 border-ink px-2 py-1.5 text-left leading-tight"
+                style={mode === m.id ? { background: 'var(--color-sun-soft)' } : undefined}
+                onClick={() => chooseMode(m.id)}
+              >
+                <span className="block text-[13px] font-bold">{m.judul}</span>
+                <span className="block text-[11.5px] text-muted">{m.isi}</span>
+              </button>
+            ))}
+          </div>
           <div className="flex gap-1.5">
-            <Button className="flex-1" icon="archive" disabled={blocked || ready.length === 0} onClick={() => void exportZipFor(exportIds)}>
-              ZIP per kegiatan
+            <Button
+              variant="primary"
+              className="flex-1"
+              icon={mode === 'zip' ? 'archive' : 'layers'}
+              disabled={blocked || ready.length === 0}
+              onClick={() => void (mode === 'zip' ? exportZipFor(exportIds) : exportMergedFor(exportIds))}
+            >
+              {mode === 'zip' ? 'Unduh ZIP' : 'Unduh PDF gabungan'} ({ready.length})
             </Button>
             {checked.length > 0 && (
               <>

@@ -47,7 +47,7 @@ function HeroArt() {
 const STEPS: Array<{ icon: IconName; judul: string; isi: string }> = [
   { icon: 'upload', judul: 'Jatuhkan sertifikat', isi: 'Satu atau puluhan sekaligus. Satu berkas menjadi satu formulir, terisi dari nama berkas dan teks di dalam PDF.' },
   { icon: 'eye', judul: 'Cek di pratinjau', isi: 'Formulir resmi PENS tampil langsung dan berubah saat kamu mengetik. Yang kamu lihat adalah yang tercetak.' },
-  { icon: 'layers', judul: 'Cetak, minta TTD, ajukan', isi: 'Satu PDF gabungan untuk dicetak sekali jalan, atau ZIP satu PDF per kegiatan untuk diunggah.' },
+  { icon: 'layers', judul: 'Cetak, minta TTD, ajukan', isi: 'ZIP berisi satu PDF per kegiatan, jadi dosen wali bisa memeriksa dan menyetujui satu per satu. Kalau mau cetak sekali jalan, PDF gabungan juga tersedia.' },
 ];
 
 export function Landing() {
@@ -57,9 +57,6 @@ export function Landing() {
     <div className="pb-4">
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 pt-10 pb-12 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-sheet px-3 py-1 text-[12.5px] font-bold shadow-[2px_2px_0_var(--color-ink)]">
-            <i className="size-2 rounded-full bg-leaf" /> Untuk mahasiswa PENS
-          </p>
           <h1 className="font-display text-[44px] leading-[1.02] font-extrabold tracking-tight sm:text-[60px]">
             Sertifikat masuk,
             <br />

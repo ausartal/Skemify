@@ -42,7 +42,7 @@ Skemify menghapus pekerjaan berulang itu.
 1. **Isi identitas sekali.** Nama, NRP, prodi, departemen, dan Dosen Wali tersimpan dan masuk ke semua formulir.
 2. **Jatuhkan sertifikat sekaligus.** Satu berkas menjadi satu formulir. Nama kegiatan, tanggal, penyelenggara, dan lokasi diisi dari nama berkas dan teks di dalam PDF.
 3. **Periksa di pratinjau.** Pratinjau memakai mesin yang sama dengan hasil unduhan, jadi apa yang kamu lihat adalah yang tercetak.
-4. **Ekspor.** Satu PDF gabungan untuk dicetak dan ditandatangani sekali jalan, atau ZIP berisi satu PDF per kegiatan untuk diunggah ke sistem pengajuan.
+4. **Ekspor.** ZIP berisi satu PDF per kegiatan, sehingga dosen wali bisa memeriksa dan menyetujui satu per satu dan setiap berkas bisa diunggah ke sistem pengajuan. PDF gabungan tetap tersedia untuk dicetak dan ditandatangani sekali jalan.
 
 ## Fitur
 
