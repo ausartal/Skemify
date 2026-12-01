@@ -5,7 +5,7 @@ import { delFile } from '@/services/files';
 
 const STORAGE_KEY = 'skemify:data:v1';
 
-export type View = 'form' | 'progress';
+export type View = 'form' | 'progress' | 'guide';
 
 export interface State extends AppData {
   selectedId: string | null;
