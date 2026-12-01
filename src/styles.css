@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+  --color-paper: #f3efe4;
+  --color-sheet: #fffdf8;
+  --color-ink: #141f38;
+  --color-navy: #1f3864;
+  --color-muted: #5b6579;
+  --color-line: #d8d0bd;
+  --color-line-soft: #e8e2d3;
+  --color-sun: #ffc000;
+  --color-sun-soft: #fff1c2;
+  --color-leaf: #2c9a55;
+  --color-leaf-soft: #dff2e5;
+  --color-sky: #2a7bcc;
+  --color-sky-soft: #dcebf9;
+  --color-brick: #cf3b2b;
+  --color-brick-soft: #fbe3df;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 15px;
+  }
+  button,
+  select,
+  input,
+  textarea {
+    font: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .label {
+    @apply text-[12px] font-semibold tracking-wide text-navy;
+  }
+  .input {
+    @apply w-full rounded-[3px] border border-line bg-sheet px-2.5 py-2 text-[14px] text-ink placeholder:text-muted/60;
+    transition: border-color 120ms, box-shadow 120ms;
+  }
+  .input:hover {
+    border-color: #b9b098;
+  }
+  .input:focus {
+    @apply border-navy outline-none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-sun) 55%, transparent);
+  }
+  .input[aria-invalid='true'] {
+    border-color: var(--color-brick);
+  }
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[3px] border border-transparent px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap select-none;
+    transition: background-color 120ms, border-color 120ms, transform 80ms;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-45;
+  }
+  .btn-primary {
+    @apply border-ink bg-sun text-ink;
+    box-shadow: 2px 2px 0 var(--color-ink);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: #ffcd33;
+  }
+  .btn-primary:active:not(:disabled) {
+    box-shadow: 1px 1px 0 var(--color-ink);
+    transform: translate(1px, 1px);
+  }
+  .btn-outline {
+    @apply border-navy/30 bg-sheet text-navy;
+  }
+  .btn-outline:hover:not(:disabled) {
+    @apply border-navy bg-white;
+  }
+  .btn-ghost {
+    @apply text-navy;
+  }
+  .btn-ghost:hover:not(:disabled) {
+    @apply bg-navy/8;
+  }
+  .btn-danger {
+    @apply text-brick;
+  }
+  .btn-danger:hover:not(:disabled) {
+    @apply bg-brick-soft;
+  }
+  .chip {
+    @apply inline-flex max-w-full cursor-pointer items-center gap-1 rounded-full border border-line bg-sheet px-2.5 py-0.5 text-[12.5px] text-ink;
+    transition: background-color 120ms, border-color 120ms;
+  }
+  .chip:hover {
+    @apply border-navy bg-sun-soft;
+  }
+  .paper-edge {
+    box-shadow:
+      0 1px 0 rgba(20, 31, 56, 0.08),
+      0 8px 22px -10px rgba(20, 31, 56, 0.35);
+  }
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #c9c0a8 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

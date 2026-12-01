@@ -5,3 +5,5 @@ dist
 
 # berkas sumber dari kampus dan aset mentah, tidak ikut repo
 reference/
+tsconfig.tsbuildinfo
+*.tsbuildinfo
