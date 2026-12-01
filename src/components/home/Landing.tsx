@@ -57,9 +57,6 @@ export function Landing() {
     <div className="pb-4">
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 pt-10 pb-12 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-sheet px-3 py-1 text-[12.5px] font-bold shadow-[2px_2px_0_var(--color-ink)]">
-            <i className="size-2 rounded-full bg-leaf" /> Untuk mahasiswa PENS
-          </p>
           <h1 className="font-display text-[44px] leading-[1.02] font-extrabold tracking-tight sm:text-[60px]">
             Sertifikat masuk,
             <br />
