@@ -32,5 +32,23 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
-  }
+  },
+  "author": "Ausartal",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ausartal/Skemify.git"
+  },
+  "homepage": "https://github.com/ausartal/Skemify#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "skem",
+    "pens",
+    "formulir",
+    "pdf",
+    "react",
+    "vite"
+  ]
 }
