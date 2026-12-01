@@ -37,7 +37,9 @@ function HeroArt() {
         <span className="font-display text-[21px] leading-none font-extrabold">0,02<span className="block text-[11px] font-bold tracking-wide">SKEM</span></span>
       </div>
       <span className="absolute bottom-24 left-0 rotate-[-5deg] rounded-full border-2 border-ink bg-leaf-soft px-3 py-1 text-[12px] font-bold text-[#1c6a38] shadow-[2px_2px_0_var(--color-ink)]">PDF siap cetak</span>
-      <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" className="animate-float-slow absolute right-[-18px] bottom-[-46px] w-[210px] drop-shadow-[0_6px_0_rgba(20,31,56,0.12)]" />
+      <div className="animate-float-slow absolute right-[-6px] bottom-[-30px] grid size-[236px] place-items-center rounded-full border-2 border-ink bg-navy shadow-[5px_5px_0_var(--color-ink)]">
+        <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" className="w-[158px] translate-x-1" />
+      </div>
     </div>
   );
 }
