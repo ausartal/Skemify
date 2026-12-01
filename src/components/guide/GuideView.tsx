@@ -1,10 +1,27 @@
 import { LINK } from '@/domain/catalog';
-import { ALUR, DASAR_HUKUM, FAKTA, FAKTOR_NILAI, FAQ, KETENTUAN, KOMPONEN_1, KOMPONEN_2, KOMPONEN_3, PERALIHAN, PJJ, SUMBER } from '@/domain/guide';
+import {
+  ALUR,
+  DASAR_HUKUM,
+  FAKTA,
+  FAKTOR_NILAI,
+  FAQ,
+  KESALAHAN_UMUM,
+  KETENTUAN,
+  KETENTUAN_UMUM,
+  KOMPONEN_1,
+  KOMPONEN_2,
+  PERALIHAN,
+  PJJ,
+  SUMBER,
+} from '@/domain/guide';
+import { INTERNASIONAL, TINGKAT_DEFINISI } from '@/domain/nilai';
 import { fmtKredit } from '@/domain/progress';
 import { actions, useStore } from '@/state/store';
-import { Icon } from '@/components/ui/icons';
 import { CreditFooter } from '@/components/layout/ScriptaPromo';
+import { Icon } from '@/components/ui/icons';
 import { KOMPONEN_STYLE } from '@/components/ui/komponen';
+import { NilaiTable } from './NilaiTable';
+import { Strategi } from './Strategi';
 
 function Heading({ no, title, lead }: { no: string; title: string; lead?: string }) {
   return (
@@ -58,8 +75,21 @@ function Composition() {
         {part(k2, 'Komp. 2', 2)}
         {part(sisa, 'Komponen 3 (sisa)', 3)}
       </div>
-      <p className="mt-2 text-[12.5px] text-muted">Komponen 1 dan 2 punya kegiatan dan nilai tetap. Jika keduanya terpenuhi penuh, sisa {fmtKredit(sisa)} dikumpulkan dari Komponen 3 (selisih dihitung dari tabel di atas).</p>
+      <p className="mt-2 text-[12.5px] text-muted">Komponen 1 dan 2 punya kegiatan dan nilai tetap. Jika keduanya terpenuhi penuh, sisa {fmtKredit(sisa)} dikumpulkan dari Komponen 3 (selisih dihitung dari tabel).</p>
     </div>
+  );
+}
+
+function CheckList({ items }: { items: string[] }) {
+  return (
+    <ul className="flex flex-col gap-1.5 text-[14px]">
+      {items.map((t) => (
+        <li key={t} className="flex gap-2">
+          <Icon name="check" size={15} className="mt-0.5 shrink-0 text-leaf" />
+          <span>{t}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -73,7 +103,7 @@ export function GuideView() {
         <div className="mx-auto max-w-5xl px-5 py-9">
           <p className="font-mono text-[12px] tracking-widest text-sun uppercase">Info Nilai SKEM</p>
           <h1 className="mt-1 max-w-3xl font-display text-[34px] leading-[1.08] font-extrabold sm:text-[44px]">Berapa nilai tiap kegiatan, dan apa saja yang wajib?</h1>
-          <p className="mt-3 max-w-2xl text-[15.5px] text-sheet/80">Ringkasan aturan SKEM PENS dari materi sosialisasi Kemahasiswaan, supaya kamu tahu mana kegiatan yang perlu dikejar lebih dulu.</p>
+          <p className="mt-3 max-w-2xl text-[15.5px] text-sheet/80">Ringkasan Pedoman Pelaksanaan SKEM PENS 2026 dengan tabel nilai lengkap, supaya kamu tahu kegiatan mana yang paling berharga untuk dikejar.</p>
           <dl className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {FAKTA.map((f) => (
               <div key={f.label} className="rounded-[3px] border-2 border-sheet/25 bg-white/5 p-3.5">
@@ -86,15 +116,20 @@ export function GuideView() {
         </div>
       </section>
 
-      <div className="mx-auto flex max-w-5xl flex-col gap-12 px-5 pt-10">
+      <div className="mx-auto flex max-w-5xl flex-col gap-14 px-5 pt-10">
         <section>
-          <Heading no="01 · Nilai kegiatan" title="Dua komponen tetap, satu bebas" lead="Centang hijau menandai kegiatan yang sudah ada di daftar Skemify-mu." />
+          <Heading no="01 · Strategi" title="Kejar yang bernilai besar, rapikan yang kecil" />
+          <Strategi />
+        </section>
+
+        <section>
+          <Heading no="02 · Komponen 1 dan 2" title="Wajib, kegiatan dan nilainya tetap" lead="Centang hijau menandai kegiatan yang sudah ada di daftar Skemify-mu." />
           <div className="grid gap-5 md:grid-cols-2">
             <ScoreTable komponen={1} rows={KOMPONEN_1} owned={owned} />
             <div className="flex flex-col gap-5">
               <ScoreTable komponen={2} rows={KOMPONEN_2} owned={owned} />
               <div className="rounded-[3px] border-2 border-ink bg-sheet p-4 shadow-[4px_4px_0_var(--color-ink)]">
-                <h3 className="font-display text-[17px] font-bold">Nilai ditentukan oleh</h3>
+                <h3 className="font-display text-[17px] font-bold">Bobot ditentukan oleh</h3>
                 <ul className="mt-2 flex flex-wrap gap-1.5">
                   {FAKTOR_NILAI.map((f) => <li key={f} className="rounded-full border border-line bg-white px-3 py-1 text-[13px] font-medium">{f}</li>)}
                 </ul>
@@ -104,32 +139,35 @@ export function GuideView() {
         </section>
 
         <section>
-          <Heading no="02 · Komponen 3" title="Minat, bakat, organisasi, dan kompetisi" lead="Bentuknya fleksibel tetapi tetap wajib. Nilai bervariasi menurut tingkat kegiatan dan peran atau prestasi, dan setiap kegiatan wajib disertai bukti resmi." />
-          <div className="grid gap-3 sm:grid-cols-2">
-            {KOMPONEN_3.map((k, i) => (
-              <article key={k.kategori} className="flex gap-3 rounded-[3px] border-2 border-ink bg-sheet p-4">
-                <span className="font-display text-[28px] leading-none font-extrabold text-sun [-webkit-text-stroke:1.5px_var(--color-ink)]">{i + 1}</span>
-                <div>
-                  <h3 className="font-display text-[16.5px] font-bold">{k.kategori}</h3>
-                  <p className="mt-0.5 text-[13.5px] text-muted">{k.contoh}</p>
-                </div>
-              </article>
+          <Heading no="03 · Tingkat kegiatan" title="Tingkat dilihat dari asal peserta" lead="Bukan dari lokasi acara. Lomba yang pesertanya dari seluruh Indonesia tetap Nasional walau digelar di Surabaya." />
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {TINGKAT_DEFINISI.map((t, i) => (
+              <li key={t.tingkat} className={`rounded-[3px] border-2 border-ink p-4 ${t.tingkat === INTERNASIONAL ? 'bg-sun shadow-[4px_4px_0_var(--color-ink)]' : 'bg-sheet'}`}>
+                <p className="font-mono text-[11px] tracking-widest text-ink/60 uppercase">Tingkat {i + 1}</p>
+                <h3 className="font-display text-[19px] font-extrabold">{t.tingkat}</h3>
+                <p className="mt-1 text-[13px] leading-snug">{t.aturan}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
         <section>
-          <Heading no="03 · Komposisi" title="Bagaimana 3,0 terbentuk" />
+          <Heading no="04 · Komponen 3" title="Tabel nilai lengkap" lead="Bebas dipilih tetapi tetap wajib, dan setiap kegiatan harus dibuktikan dengan sertifikat, piagam, atau surat keterangan resmi. Warna makin pekat berarti nilai makin tinggi." />
+          <NilaiTable />
+        </section>
+
+        <section>
+          <Heading no="05 · Komposisi" title="Bagaimana 3,0 terbentuk" />
           <Composition />
         </section>
 
         <section>
-          <Heading no="04 · Alur" title="Dari kegiatan sampai nilai tercatat" />
-          <ol className="grid gap-3 md:grid-cols-5">
+          <Heading no="06 · Alur" title="Dari kegiatan sampai nilai tercatat" />
+          <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {ALUR.map((a, i) => (
-              <li key={a.judul} className="relative flex flex-col rounded-[3px] border-2 border-ink bg-sheet p-3.5">
+              <li key={a.judul} className="relative flex flex-col rounded-[3px] border-2 border-ink bg-sheet p-4">
                 <span className="mb-2 grid size-8 place-items-center rounded-full border-2 border-ink bg-sun font-display text-[16px] font-extrabold">{i + 1}</span>
-                <h3 className="font-display text-[15.5px] leading-tight font-bold">{a.judul}</h3>
+                <h3 className="font-display text-[16px] leading-tight font-bold">{a.judul}</h3>
                 <p className="mt-1 flex-1 text-[13px] leading-snug text-muted">{a.isi}</p>
                 {a.tautan && (
                   <a href={a.tautan.href} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-[12.5px] font-semibold text-navy underline underline-offset-2">
@@ -144,36 +182,56 @@ export function GuideView() {
           </button>
         </section>
 
-        <section className="grid gap-8 md:grid-cols-2">
+        <section className="grid gap-10 md:grid-cols-2">
           <div>
-            <Heading no="05 · Perhatikan" title="Ketentuan dan konsekuensi" />
+            <Heading no="07 · Ketentuan umum" title="Aturan dasar" />
+            <CheckList items={KETENTUAN_UMUM} />
+          </div>
+          <div>
+            <Heading no="08 · Perhatikan" title="Konsekuensi" />
             <ul className="flex flex-col gap-2">
               {KETENTUAN.map((k) => (
                 <li key={k.kondisi} className="rounded-[3px] border border-line bg-sheet p-3.5">
                   <p className="text-[14px] font-semibold">{k.kondisi}</p>
-                  <p className="mt-0.5 flex gap-1.5 text-[13.5px] text-muted"><Icon name="chevron" size={14} className="mt-0.5" />{k.dampak}</p>
+                  <p className="mt-0.5 flex gap-1.5 text-[13.5px] text-muted"><Icon name="chevron" size={14} className="mt-0.5 shrink-0" />{k.dampak}</p>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="flex flex-col gap-8">
-            <div>
-              <Heading no="06 · Program PJJ" title="Bedanya dengan reguler" />
-              <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[14px] marker:text-sun">
-                {PJJ.map((p) => <li key={p}>{p}</li>)}
-              </ul>
-            </div>
-            <div>
-              <Heading no="07 · Peralihan" title="Ketentuan peralihan" />
-              <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[14px] marker:text-sun">
-                {PERALIHAN.map((p) => <li key={p}>{p}</li>)}
-              </ul>
-            </div>
+        </section>
+
+        <section className="grid gap-10 md:grid-cols-2">
+          <div>
+            <Heading no="09 · Peralihan" title="Ketentuan peralihan" />
+            <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[14px] marker:text-sun">
+              {PERALIHAN.map((p) => <li key={p}>{p}</li>)}
+            </ul>
+          </div>
+          <div>
+            <Heading no="10 · Program PJJ" title="Bedanya dengan reguler" />
+            <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[14px] marker:text-sun">
+              {PJJ.map((p) => <li key={p}>{p}</li>)}
+            </ul>
           </div>
         </section>
 
         <section>
-          <Heading no="08 · Tanya jawab" title="Pertanyaan yang sering muncul" />
+          <Heading no="11 · Hindari" title="Kesalahan umum pengisian" lead="Dari pedoman. Skemify mengingatkan beberapa di antaranya saat kamu mengisi." />
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {KESALAHAN_UMUM.map((k, i) => (
+              <li key={k.judul} className="flex gap-3 rounded-[3px] border-2 border-ink bg-sheet p-4">
+                <span className="font-display text-[26px] leading-none font-extrabold text-brick">{i + 1}</span>
+                <div>
+                  <h3 className="font-display text-[15.5px] font-bold">{k.judul}</h3>
+                  <p className="mt-0.5 text-[13.5px] leading-snug text-muted">{k.isi}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <Heading no="12 · Tanya jawab" title="Pertanyaan yang sering muncul" />
           <div className="flex flex-col gap-2">
             {FAQ.map((f) => (
               <details key={f.tanya} className="group rounded-[3px] border border-line bg-sheet open:border-ink open:shadow-[3px_3px_0_var(--color-ink)]">
@@ -188,10 +246,12 @@ export function GuideView() {
         </section>
 
         <footer className="border-t-2 border-ink pt-4 text-[12.5px] leading-relaxed text-muted">
-          <p>Sumber: {SUMBER}. Dasar pelaksanaan: {DASAR_HUKUM.join('; ')}.</p>
+          <p className="font-semibold text-ink">Sumber</p>
+          <ul className="list-disc pl-5">{SUMBER.map((s) => <li key={s}>{s}</li>)}</ul>
+          <p className="mt-1">Dasar pelaksanaan: {DASAR_HUKUM.join('; ')}.</p>
           <p className="mt-1">
             Rujukan resmi:{' '}
-            <a className="font-semibold text-navy underline underline-offset-2" href={LINK.pedoman} target="_blank" rel="noreferrer">pens.id/skem-pedoman</a>. Nilai Komponen 3 per kegiatan mengikuti pedoman tersebut dan dapat berubah, selalu cek versi terbaru.
+            <a className="font-semibold text-navy underline underline-offset-2" href={LINK.pedoman} target="_blank" rel="noreferrer">pens.id/skem-pedoman</a>. Pedoman bersifat dinamis, selalu cek versi terbaru.
           </p>
           <CreditFooter className="mt-4" />
         </footer>
