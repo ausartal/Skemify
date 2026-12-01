@@ -3,16 +3,10 @@ import { BRAND, SCRIPTA } from '@/domain/brand';
 import { actions, useStore } from '@/state/store';
 import { Icon } from '@/components/ui/icons';
 
+/** Logo maskot SCRIPTA. Versi kecil dipakai di footer agar ringan. */
 export function ScriptaMark({ size = 44 }: { size?: number }) {
-  return (
-    <span
-      className="inline-grid shrink-0 place-items-center rounded-[6px] border-2 border-ink bg-sun font-display font-extrabold text-ink shadow-[3px_3px_0_var(--color-ink)]"
-      style={{ width: size, height: size, fontSize: size * 0.58 }}
-      aria-hidden="true"
-    >
-      S
-    </span>
-  );
+  const file = size > 48 ? 'scripta.png' : 'scripta-sm.png';
+  return <img src={`${import.meta.env.BASE_URL}${file}`} alt="" width={size} height={size} className="shrink-0 object-contain" style={{ width: size, height: size }} />;
 }
 
 /** Popup perkenalan SCRIPTA Team: tampil sekali tiap sesi browser, bisa dibuka lagi dari menu Data. */
@@ -38,9 +32,9 @@ export function ScriptaPromo() {
     >
       <div className="relative overflow-hidden rounded-[4px]">
         <div className="flex items-center gap-4 border-b-2 border-ink bg-navy px-6 py-5 text-sheet">
-          <ScriptaMark size={52} />
+          <ScriptaMark size={64} />
           <div>
-            <p className="font-mono text-[11px] tracking-widest text-sun uppercase">Dipersembahkan oleh</p>
+            <p className="font-mono text-[11px] tracking-widest text-lime uppercase">Dipersembahkan oleh</p>
             <h2 className="font-display text-[28px] leading-none font-extrabold">{SCRIPTA.team}</h2>
           </div>
         </div>

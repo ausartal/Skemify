@@ -14,6 +14,7 @@
   --color-line-soft: #e8e2d3;
   --color-sun: #ffc000;
   --color-sun-soft: #fff1c2;
+  --color-lime: #d4f700;
   --color-leaf: #2c9a55;
   --color-leaf-soft: #dff2e5;
   --color-sky: #2a7bcc;
@@ -31,6 +32,8 @@
   body {
     @apply bg-paper font-sans text-ink antialiased;
     font-size: 15px;
+    background-image: radial-gradient(rgba(31, 56, 100, 0.13) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
   button,
   select,
@@ -116,6 +119,20 @@
   .scroll-thin {
     scrollbar-width: thin;
     scrollbar-color: #c9c0a8 transparent;
+  }
+}
+
+@theme {
+  --animate-float: float 5.5s ease-in-out infinite;
+  --animate-float-slow: float 7s ease-in-out infinite reverse;
+  @keyframes float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -8px;
+    }
   }
 }
 

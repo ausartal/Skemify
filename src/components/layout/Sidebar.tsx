@@ -4,7 +4,9 @@ import { entryMissing, entrySubtitle, entryTitle, profileMissing } from '@/domai
 import { fmtKredit } from '@/domain/progress';
 import { importFiles, exportMergedFor, exportZipFor } from '@/state/commands';
 import { actions, useStore } from '@/state/store';
+import { getCatalog } from '@/domain/catalog';
 import { Icon } from '@/components/ui/icons';
+import { KOMPONEN_STYLE } from '@/components/ui/komponen';
 import { Button, StatusBadge } from '@/components/ui/primitives';
 import { BulkDialog } from './BulkDialog';
 
@@ -50,7 +52,10 @@ export function Sidebar({ onOpen }: { onOpen: () => void }) {
             <li key={e.id} className={`flex items-start gap-2 border-b border-line-soft px-3 py-2.5 ${active ? 'bg-sheet shadow-[inset_3px_0_0_var(--color-sun)]' : 'hover:bg-sheet/60'}`}>
               <input type="checkbox" aria-label={`Pilih ${entryTitle(e)}`} className="mt-1 size-3.5 accent-[var(--color-navy)]" checked={checked.includes(e.id)} onChange={() => actions.toggleChecked(e.id)} />
               <button type="button" className="min-w-0 flex-1 text-left" onClick={() => { actions.select(e.id); onOpen(); }}>
-                <span className="block truncate text-[14px] font-semibold">{entryTitle(e)}</span>
+                <span className="flex items-center gap-1.5">
+                  <i className={`size-2 shrink-0 rounded-full ${KOMPONEN_STYLE[getCatalog(e.kategori).komponen].dot}`} title={`Komponen ${getCatalog(e.kategori).komponen}`} />
+                  <span className="block truncate text-[14px] font-semibold">{entryTitle(e)}</span>
+                </span>
                 <span className="block truncate text-[12px] text-muted">{entrySubtitle(e) || 'Belum ada tanggal'}</span>
                 <span className="mt-1 flex items-center gap-2">
                   <StatusBadge status={e.status} />
