@@ -4,6 +4,7 @@ import { entryTitle } from '@/domain/entry';
 import { computeProgress, fmtKredit } from '@/domain/progress';
 import { STATUS_LABEL, STATUS_ORDER } from '@/domain/types';
 import { actions, useStore } from '@/state/store';
+import { CreditFooter } from '@/components/layout/ScriptaPromo';
 import { Icon } from '@/components/ui/icons';
 import { Section, StatusBadge } from '@/components/ui/primitives';
 
@@ -106,6 +107,7 @@ export function ProgressView() {
         <a className="font-semibold text-navy underline underline-offset-2" href={LINK.monitor} target="_blank" rel="noreferrer">Sistem Monitoring SKEM</a>.
         Status: {STATUS_LABEL.disetujui} dihitung sah, {STATUS_LABEL.ditolak} tidak dihitung.
       </p>
+      <CreditFooter />
     </div>
   );
 }

@@ -59,6 +59,7 @@ export function Header() {
           <button type="button" className="btn btn-ghost justify-start" onClick={() => void backupNow()}><Icon name="download" size={15} /> Cadangkan semua data</button>
           <button type="button" className="btn btn-ghost justify-start" onClick={() => restore.current?.click()}><Icon name="upload" size={15} /> Pulihkan dari cadangan</button>
           <hr className="my-1 border-line" />
+          <button type="button" className="btn btn-ghost justify-start" onClick={() => actions.setPromo(true)}><Icon name="user" size={15} /> Tentang SCRIPTA Team</button>
           <a className="btn btn-ghost justify-start" href={LINK.daftar} target="_blank" rel="noreferrer"><Icon name="link" size={15} /> Sistem Pengajuan</a>
           <a className="btn btn-ghost justify-start" href={LINK.monitor} target="_blank" rel="noreferrer"><Icon name="link" size={15} /> Sistem Monitoring</a>
           <a className="btn btn-ghost justify-start" href={LINK.pedoman} target="_blank" rel="noreferrer"><Icon name="link" size={15} /> Pedoman SKEM</a>

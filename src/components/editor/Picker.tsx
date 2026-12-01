@@ -3,6 +3,7 @@ import { CATALOG, KOMPONEN_INFO } from '@/domain/catalog';
 import { fmtKredit } from '@/domain/progress';
 import { importFiles } from '@/state/commands';
 import { actions } from '@/state/store';
+import { CreditFooter } from '@/components/layout/ScriptaPromo';
 import { Icon } from '@/components/ui/icons';
 
 /** Layar awal dan layar "kegiatan baru": mulai dari sertifikat, atau dari jenis kegiatan. */
@@ -61,6 +62,7 @@ export function Picker({ hasEntries }: { hasEntries: boolean }) {
           ))}
         </div>
       </div>
+      <CreditFooter className="border-t border-line pt-4" />
     </div>
   );
 }
