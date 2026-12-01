@@ -9,6 +9,7 @@ import { Button, Section, StatusBadge } from '@/components/ui/primitives';
 import { ActivityFields } from './ActivityFields';
 import { EvidenceFiles } from './EvidenceFiles';
 import { ProfileForm } from './ProfileForm';
+import { SignatureControl } from './SignatureDialog';
 import { StatusPanel } from './StatusPanel';
 import { Suggestions } from './Suggestions';
 
@@ -74,6 +75,10 @@ function StatementSection({ entry }: { entry: Entry }) {
           Tanggal hari ekspor (otomatis)
         </label>
         {!auto && <input type="date" aria-label="Tanggal pernyataan" className="input w-auto font-mono" value={entry.tanggalSurat ?? ''} onChange={(e) => actions.updateEntry(entry.id, { tanggalSurat: e.target.value || null })} />}
+      </div>
+      <div className="mt-3 flex flex-col gap-1.5">
+        <span className="label">Tanda tangan mahasiswa</span>
+        <SignatureControl />
       </div>
     </Section>
   );
