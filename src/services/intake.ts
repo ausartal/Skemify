@@ -49,7 +49,8 @@ export async function entriesFromFiles(files: File[], profile: Profile): Promise
       const stored = await storeFile(file);
       const sug = stored.attachment.kind === 'pdf' ? await suggestionsForFile(stored.attachment.id) : null;
       const fromName = guessNamaFromFilename(file.name);
-      const kategori = guessKategori(`${file.name} ${sug?.lines.join(' ') ?? ''}`) ?? 'penalaran';
+      // hanya nama berkas dan baris judul; baris lain memuat nama penyelenggara yang menyesatkan tebakan
+      const kategori = guessKategori(`${file.name} ${sug?.judul.join(' ') ?? ''}`) ?? 'penalaran';
       const date = sug ? confidentDate(sug) : null;
       const entry = newEntry(kategori, profile, {
         files: [stored.attachment],

@@ -38,8 +38,14 @@ export function getCatalog(id: string): CatalogItem {
   return CATALOG.find((c) => c.id === id) ?? CATALOG[CATALOG.length - 1];
 }
 
+/** Urutan pengecekan tebakan kategori. Kata organisasi sering muncul di nama penyelenggara, jadi dicek paling akhir. */
+const GUESS_ORDER = ['pkkmb', 'opp', 'lkmm-pratd', 'lkmm-td', 'mentoring', 'minat-bakat', 'penalaran', 'organisasi', 'lainnya'];
+
 export function guessKategori(text: string): string | null {
-  for (const c of CATALOG) if (c.kata && c.kata.test(text)) return c.id;
+  for (const id of GUESS_ORDER) {
+    const c = CATALOG.find((x) => x.id === id);
+    if (c?.kata?.test(text)) return c.id;
+  }
   return null;
 }
 
