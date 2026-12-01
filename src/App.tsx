@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { EntryEditor } from '@/components/editor/EntryEditor';
 import { Picker } from '@/components/editor/Picker';
+import { GuideView } from '@/components/guide/GuideView';
 import { Header } from '@/components/layout/Header';
 import { DropOverlay, Toast } from '@/components/layout/Overlays';
 import { Sidebar } from '@/components/layout/Sidebar';
@@ -35,10 +36,8 @@ export default function App() {
   return (
     <div className="flex h-full flex-col">
       <Header />
-      {view === 'progress' ? (
-        <main className="scroll-thin min-h-0 flex-1 overflow-auto bg-paper">
-          <ProgressView />
-        </main>
+      {view === 'progress' || view === 'guide' ? (
+        <main className="scroll-thin min-h-0 flex-1 overflow-auto bg-paper">{view === 'progress' ? <ProgressView /> : <GuideView />}</main>
       ) : (
         <main className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[300px_minmax(420px,540px)_minmax(0,1fr)]">
           <div className={`${show('list')} min-h-0 flex-col`}>

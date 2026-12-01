@@ -1,8 +1,9 @@
 import { useRef } from 'react';
 import { fmtKredit, computeProgress } from '@/domain/progress';
+import { BRAND } from '@/domain/brand';
 import { LINK } from '@/domain/catalog';
 import { backupNow, restoreFrom } from '@/state/commands';
-import { actions, useStore } from '@/state/store';
+import { actions, useStore, type View } from '@/state/store';
 import { Icon } from '@/components/ui/icons';
 import { Logo } from '@/components/ui/primitives';
 
@@ -14,7 +15,7 @@ export function Header() {
   const pct = Math.min(100, (p.total / p.target) * 100);
   const pctSah = Math.min(100, (p.sah / p.target) * 100);
 
-  const tab = (v: 'form' | 'progress', label: string) => (
+  const tab = (v: View, label: string) => (
     <button
       type="button"
       onClick={() => actions.setView(v)}
@@ -31,11 +32,11 @@ export function Header() {
         <Logo size={38} />
         <div className="leading-none">
           <h1 className="font-display text-[22px] font-extrabold tracking-tight text-navy">Skemify</h1>
-          <p className="mt-0.5 hidden text-[11px] text-muted sm:block">Formulir SKEM PENS, tanpa tulis ulang</p>
+          <p className="mt-0.5 hidden text-[11px] text-muted sm:block">{BRAND.slogan}</p>
         </div>
       </div>
 
-      <nav className="flex">{tab('form', 'Formulir')}{tab('progress', 'Progres')}</nav>
+      <nav className="flex">{tab('form', 'Formulir')}{tab('progress', 'Progres')}{tab('guide', 'Info Nilai SKEM')}</nav>
 
       <button type="button" onClick={() => actions.setView('progress')} className="ml-auto flex items-center gap-3 pb-1.5 text-left" title="Lihat progres SKEM">
         <span className="hidden w-40 sm:block">
