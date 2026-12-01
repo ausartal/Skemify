@@ -47,7 +47,7 @@ function HeroArt() {
 const STEPS: Array<{ icon: IconName; judul: string; isi: string }> = [
   { icon: 'upload', judul: 'Jatuhkan sertifikat', isi: 'Satu atau puluhan sekaligus. Satu berkas menjadi satu formulir, terisi dari nama berkas dan teks di dalam PDF.' },
   { icon: 'eye', judul: 'Cek di pratinjau', isi: 'Formulir resmi PENS tampil langsung dan berubah saat kamu mengetik. Yang kamu lihat adalah yang tercetak.' },
-  { icon: 'layers', judul: 'Cetak, minta TTD, ajukan', isi: 'Satu PDF gabungan untuk dicetak sekali jalan, atau ZIP satu PDF per kegiatan untuk diunggah.' },
+  { icon: 'layers', judul: 'Cetak, minta TTD, ajukan', isi: 'ZIP berisi satu PDF per kegiatan, jadi dosen wali bisa memeriksa dan menyetujui satu per satu. Kalau mau cetak sekali jalan, PDF gabungan juga tersedia.' },
 ];
 
 export function Landing() {
