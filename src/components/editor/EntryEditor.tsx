@@ -5,6 +5,7 @@ import type { Entry } from '@/domain/types';
 import { todayISO } from '@/domain/dates';
 import { exportSingle } from '@/services/exporter';
 import { actions, notify, useStore } from '@/state/store';
+import { KOMPONEN_STYLE } from '@/components/ui/komponen';
 import { Button, Section, StatusBadge } from '@/components/ui/primitives';
 import { ActivityFields } from './ActivityFields';
 import { EvidenceFiles } from './EvidenceFiles';
@@ -103,7 +104,7 @@ export function EntryEditor({ entry }: { entry: Entry }) {
     <div className="flex flex-col gap-5 pb-8">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-mono text-[11px] tracking-wider text-muted uppercase">Komponen {getCatalog(entry.kategori).komponen} · {getCatalog(entry.kategori).label}</p>
+          <p className={`inline-block rounded-[3px] px-2 py-0.5 font-mono text-[11px] font-medium tracking-wider uppercase ${KOMPONEN_STYLE[getCatalog(entry.kategori).komponen].soft} ${KOMPONEN_STYLE[getCatalog(entry.kategori).komponen].text}`}>Komponen {getCatalog(entry.kategori).komponen} · {getCatalog(entry.kategori).label}</p>
           <h2 className="font-display text-[22px] leading-tight font-bold break-words">{entryTitle(entry)}</h2>
           <div className="mt-1.5">
             <StatusBadge status={entry.status} />
