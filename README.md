@@ -5,7 +5,8 @@
 <h1 align="center">Skemify</h1>
 
 <p align="center">
-  Isi formulir SKEM PENS sekali, ekspor sebanyak yang kamu butuh.
+  <strong>Sertifikat masuk, formulir jadi.</strong><br />
+  Pengisi formulir SKEM PENS: isi identitas sekali, ekspor sebanyak yang kamu butuh.
 </p>
 
 <p align="center">
@@ -35,7 +36,8 @@ Skemify menghapus pekerjaan berulang itu.
 
 | | |
 |---|---|
-| **Profil sekali isi** | Identitas dan Dosen Wali dipakai otomatis. Tanda tangan mahasiswa bisa ditambahkan sebagai gambar. |
+| **Profil sekali isi** | Identitas dan Dosen Wali dipakai otomatis di semua formulir. |
+| **Tanda tangan** | Gambar langsung di layar (mouse, jari, atau pena) atau unggah foto tanda tangan. Latar kertas dihapus otomatis, hasilnya transparan di atas nama pada bagian IV. |
 | **Isi dari sertifikat** | Membaca lapisan teks PDF dan nama berkas untuk tanggal (termasuk rentang seperti `12-14 Mei 2026`), penyelenggara, platform, dan judul. Klik saran untuk mengisi kolom. |
 | **Batch** | Banyak sertifikat sekaligus menjadi banyak formulir. Edit massal untuk menyeragamkan penyelenggara, lokasi, atau status. |
 | **Katalog kegiatan** | PKKMB, OPP, LKMM, dan Mentoring Keagamaan sudah membawa nama dan nilai kredit. Komponen 3 tersedia per kategori. |
@@ -46,6 +48,7 @@ Skemify menghapus pekerjaan berulang itu.
 | **Progres SKEM** | Nilai disetujui dan menunggu, per komponen, menuju 3,0. |
 | **Batas 1 tahun** | Peringatan untuk kegiatan yang mendekati atau melewati batas pengajuan. |
 | **Status pengajuan** | Draf, Dicetak, Sudah TTD, Diajukan, Disetujui, Ditolak. |
+| **Info Nilai SKEM** | Halaman rangkuman aturan: nilai tiap kegiatan, komposisi 3,0, alur pengajuan, ketentuan, dan tanya jawab, bersumber dari materi sosialisasi Kemahasiswaan. |
 | **Cadangan** | Ekspor dan pulihkan semua data sebagai satu berkas JSON. |
 
 ### Yang tidak dilakukan
@@ -87,7 +90,7 @@ src/
   services/    Berkas, IndexedDB, pengisi PDF, ekspor, cadangan, pdf.js.
   state/       Store ringan berbasis useSyncExternalStore, plus perintah.
   hooks/       Pembangun PDF berkala dan penangkap drag-and-drop.
-  components/  ui, layout, editor, preview, progress.
+  components/  ui, layout, home, editor, preview, progress, guide.
 public/
   templates/   PDF formulir resmi yang menjadi dasar ekspor.
 ```
@@ -107,6 +110,13 @@ Nilai kredit dan ketentuan (komponen wajib, minimal 3,0, batas pengajuan 1 tahun
 - Sistem Monitoring: <https://pens.id/skem-monitor>
 
 Skemify adalah alat bantu pribadi dan tidak berafiliasi dengan PENS. Angka progres di dalamnya hanya perkiraan dari data yang kamu isi, nilai resmi tetap yang tampil di Sistem Monitoring. Kamu bertanggung jawab atas kebenaran data dan dokumen yang diajukan.
+
+## Dibuat oleh
+
+Skemify adalah project hasil karya **SCRIPTA Team**. Punya ide project sejenis atau butuh website dan tools untuk kampus, organisasi, atau bisnis?
+
+- Web: <https://scripta.web.id>
+- Email: <works.scripta@gmail.com>
 
 ## Lisensi
 
