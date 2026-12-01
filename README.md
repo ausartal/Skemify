@@ -25,6 +25,18 @@ Mahasiswa PENS wajib mengumpulkan minimal **3,0 SKEM** untuk lulus. Satu kegiata
 
 Skemify menghapus pekerjaan berulang itu.
 
+## Tampilan
+
+<p align="center">
+  <img src="docs/screenshots/beranda.jpg" alt="Beranda Skemify" width="780" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/formulir.jpg" alt="Editor formulir dengan pratinjau PDF langsung" width="780" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/info-nilai.jpg" alt="Halaman Info Nilai SKEM" width="780" />
+</p>
+
 ## Cara kerja
 
 1. **Isi identitas sekali.** Nama, NRP, prodi, departemen, dan Dosen Wali tersimpan dan masuk ke semua formulir.
@@ -81,6 +93,22 @@ npm run preview     # coba hasil build
 npm run typecheck   # pengecekan tipe
 npm test            # tes unit
 ```
+
+## Deployment
+
+Skemify murni statis, jadi cukup diunggah ke hosting statis mana pun.
+
+**GitHub Pages (sudah disiapkan)**
+
+1. Di repositori: Settings, Pages, Source: **GitHub Actions**.
+2. Push ke `main`. Workflow `.github/workflows/deploy.yml` menjalankan typecheck, tes, build, lalu publish.
+3. Situs aktif di `https://<username>.github.io/Skemify/`.
+
+Aset memakai jalur relatif (`base: './'`), jadi berjalan di subfolder maupun domain sendiri tanpa konfigurasi tambahan.
+
+**Hosting lain (Netlify, Vercel, Cloudflare Pages, dll.)**
+
+Build command `npm run build`, publish directory `dist`.
 
 ## Struktur proyek
 
