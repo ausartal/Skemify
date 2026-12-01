@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from 'react';
 import { CATALOG, getCatalog } from '@/domain/catalog';
+import { kreditFromText, kreditToText, sanitizeKredit } from '@/domain/kreditInput';
 import { fmtRange } from '@/domain/dates';
 import type { History } from '@/domain/entry';
 import type { Entry } from '@/domain/types';
@@ -19,6 +21,36 @@ function QuickPick({ values, current, onPick }: { values: string[]; current: str
         </button>
       ))}
     </div>
+  );
+}
+
+/** Menyimpan teks yang sedang diketik, supaya "0," dan "0,0" tidak langsung dibulatkan jadi "0" sebelum angka berikutnya masuk. */
+function KreditInput({ id, value, onChange }: { id: string; value: number | null | undefined; onChange: (v: number | null) => void }) {
+  const [text, setText] = useState(() => kreditToText(value));
+  const emitted = useRef<number | null>(value ?? null);
+
+  useEffect(() => {
+    if ((value ?? null) !== emitted.current) {
+      emitted.current = value ?? null;
+      setText(kreditToText(value));
+    }
+  }, [value]);
+
+  return (
+    <input
+      id={id}
+      className="input font-mono"
+      inputMode="decimal"
+      placeholder="mis. 0,05"
+      value={text}
+      onChange={(e) => {
+        const next = sanitizeKredit(e.target.value);
+        const n = kreditFromText(next);
+        setText(next);
+        emitted.current = n;
+        onChange(n);
+      }}
+    />
   );
 }
 
@@ -91,17 +123,7 @@ export function ActivityFields({ entry, history }: { entry: Entry; history: Hist
       </Field>
 
       <Field label="Perkiraan nilai kredit" htmlFor={id('kredit')} hint={entry.aktivitasId ? "Terisi dari tabel pedoman. Boleh diubah jika berbeda. Tidak dicetak di formulir." : "Untuk penghitung progres saja, tidak dicetak di formulir."}>
-        <input
-          id={id('kredit')}
-          className="input font-mono"
-          inputMode="decimal"
-          placeholder="mis. 0,05"
-          value={entry.kredit == null ? '' : String(entry.kredit).replace('.', ',')}
-          onChange={(e) => {
-            const v = e.target.value.replace(',', '.').trim();
-            set({ kredit: v === '' || Number.isNaN(Number(v)) ? null : Math.max(0, Number(v)) });
-          }}
-        />
+        <KreditInput key={entry.id} id={id('kredit')} value={entry.kredit} onChange={(v) => set({ kredit: v })} />
       </Field>
 
       <datalist id="dl-nama">{history.nama.slice(0, 20).map((v) => <option key={v} value={v} />)}</datalist>
