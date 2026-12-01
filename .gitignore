@@ -1,0 +1,11 @@
+node_modules
+dist
+*.local
+.vite
+
+# berkas sumber dari kampus / aset mentah, tidak ikut repo
+PPT Sosialisasi SKEM.pdf
+Template Formulir SKEM PENS.docx
+Formulir SKEM PENS.pdf
+Skemify.jfif
+Untitled Design.png
