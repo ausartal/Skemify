@@ -3,6 +3,7 @@ import { ALUR, DASAR_HUKUM, FAKTA, FAKTOR_NILAI, FAQ, KETENTUAN, KOMPONEN_1, KOM
 import { fmtKredit } from '@/domain/progress';
 import { actions, useStore } from '@/state/store';
 import { Icon } from '@/components/ui/icons';
+import { CreditFooter } from '@/components/layout/ScriptaPromo';
 import { KOMPONEN_STYLE } from '@/components/ui/komponen';
 
 function Heading({ no, title, lead }: { no: string; title: string; lead?: string }) {
@@ -192,6 +193,7 @@ export function GuideView() {
             Rujukan resmi:{' '}
             <a className="font-semibold text-navy underline underline-offset-2" href={LINK.pedoman} target="_blank" rel="noreferrer">pens.id/skem-pedoman</a>. Nilai Komponen 3 per kegiatan mengikuti pedoman tersebut dan dapat berubah, selalu cek versi terbaru.
           </p>
+          <CreditFooter className="mt-4" />
         </footer>
       </div>
     </div>

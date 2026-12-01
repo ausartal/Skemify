@@ -4,6 +4,7 @@ import { Picker } from '@/components/editor/Picker';
 import { GuideView } from '@/components/guide/GuideView';
 import { Header } from '@/components/layout/Header';
 import { DropOverlay, Toast } from '@/components/layout/Overlays';
+import { ScriptaPromo } from '@/components/layout/ScriptaPromo';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { Preview } from '@/components/preview/Preview';
 import { ProgressView } from '@/components/progress/ProgressView';
@@ -63,6 +64,7 @@ export default function App() {
       )}
 
       <DropOverlay active={drop === 'global'} />
+      <ScriptaPromo />
       <Toast />
     </div>
   );

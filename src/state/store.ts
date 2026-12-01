@@ -11,6 +11,8 @@ export interface State extends AppData {
   selectedId: string | null;
   checked: string[];
   view: View;
+  /** popup SCRIPTA: terbuka sekali per sesi browser */
+  promoOpen: boolean;
   notice: { id: number; text: string; tone: 'info' | 'error' } | null;
 }
 
@@ -30,7 +32,16 @@ function load(): AppData {
   return { profile: { ...EMPTY_PROFILE }, entries: [] };
 }
 
-let state: State = { ...load(), selectedId: null, checked: [], view: 'form', notice: null };
+const PROMO_KEY = 'skemify:promo-seen';
+const promoSeen = (() => {
+  try {
+    return sessionStorage.getItem(PROMO_KEY) === '1';
+  } catch {
+    return false;
+  }
+})();
+
+let state: State = { ...load(), selectedId: null, checked: [], view: 'form', promoOpen: !promoSeen, notice: null };
 state.selectedId = state.entries[0]?.id ?? null;
 
 const listeners = new Set<() => void>();
@@ -77,6 +88,17 @@ export function notify(text: string, tone: 'info' | 'error' = 'info'): void {
 
 export const actions = {
   setView: (view: View) => set({ view }, false),
+
+  setPromo(open: boolean): void {
+    if (!open) {
+      try {
+        sessionStorage.setItem(PROMO_KEY, '1');
+      } catch {
+        // mode privat: popup boleh muncul lagi di sesi berikutnya
+      }
+    }
+    set({ promoOpen: open }, false);
+  },
 
   updateProfile(patch: Partial<Profile>): void {
     set({ profile: { ...state.profile, ...patch } });
